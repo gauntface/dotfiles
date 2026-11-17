@@ -1,6 +1,6 @@
 ---
 name: gauntface-review-ship
-description: Review current changes with subagents in a loop, apply useful fixes, open a PR, watch CI, fix failures, and optionally merge. Use when the user says "review and ship", "review loop", "review then PR", "ship this", or wants changes reviewed before a PR.
+description: Review current changes with subagents in a loop, apply useful fixes, open a PR, watch CI, fix failures, and optionally merge. Use when the user says "review and ship", "review loop", "review then PR", "ship this", or wants changes reviewed before a PR. Also use before you open any PR, even when the user did not ask for a review.
 ---
 
 # Review and ship
@@ -16,7 +16,8 @@ Ask the user (AskUserQuestion) what they want as an outcome from this work:
 - **PR + merge**: open PR, get CI green, merge.
 - **PR only**: open PR, get CI green, do not merge.
 
-Never merge unless the user chose merge.
+If the user already said which outcome they want (for example "open a PR"),
+do not ask again. Never merge unless the user chose merge.
 
 ## 2. Review
 
@@ -41,21 +42,25 @@ changes. Lenses:
   neighbouring code to compare.
 - **DRY**: duplication within the diff and with existing helpers.
 - **PR focus**: changes unrelated to the PR's purpose.
-- **Comments**:
-  - New comments: Keep to a minimum. Only add a comment that explains a
-    non-obvious edge case, or code that is hard to understand without
-    additional context. Keep it concise.
-  - Existing comments: If an existing comment is out of date, update it if it
-    still meets the criteria for new comments, else remove it.
 
 Each subagent returns a list of findings: file, line, issue, suggested fix,
 severity. No edits.
+
+Comments are not a lens here. Step 3 handles them.
 
 ## 3. Apply
 
 Judge each finding yourself. Apply ones that are correct and worth the change.
 Skip nitpicks, false positives, and scope creep. Keep a short note of what you
 skipped and why.
+
+Then run the pstack `no-comments` process on the same diff range. Its skill
+has `disable-model-invocation`, so do not call it with the Skill tool. Read
+`~/.claude/plugins/cache/cursor-plugins/pstack/*/skills/no-comments/SKILL.md`
+(latest version) and follow it: spawn the `pstack:comment-sicko` agent with the
+Agent tool, then inspect and fix its result as that skill says. This runs
+unattended, so do not wait for approval on encoding offers: delete the
+comment, and list the offer and the open constraint in the final report.
 
 If some changes are large refactors that are worth making, consider putting
 them in additional stacked PRs. Check the codebase for how it stacks PRs;

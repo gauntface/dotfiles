@@ -28,5 +28,10 @@ function setupClaude() {
   linkClaudeEntry "${DATA_DIR}/claude/settings.json" "${claude_dir}/settings.json"
   linkClaudeEntry "${DATA_DIR}/claude/skills" "${claude_dir}/skills"
 
+  if command -v claude >/dev/null 2>&1; then
+    claude plugin marketplace add cursor/plugins
+    claude plugin install pstack@cursor-plugins
+  fi
+
   logDone
 }
