@@ -4,19 +4,9 @@ Always talk in ASD-STE100 Simplified Technical English.
 
 # Comments
 
-Do not add comments to code by default.
-
-Only add one where a reader who understands the language would still be
-surprised — a non-obvious constraint, a workaround for external behaviour, or
-a reason a simpler approach does not work.
-
-Never write comments that:
-
-- restate what the code already says
-- narrate the change or the session ("added this to fix...", "was previously...")
-- label sections of an otherwise readable function
-
-Keep the ones you do write to a line or two, describing the code as it is now.
+Write code without comments. Put what a comment would say into names, types
+and tests. Directives that a tool reads (`eslint-disable`, `@ts-expect-error`,
+generator markers) are not comments.
 
 # Tests involving time
 
@@ -45,19 +35,24 @@ binary that is not installed).
 
 ## Spec and ticket workflow
 
-When you run `to-spec`, `to-tickets` or `implement-spec`, read
+When you run `to-spec`, `to-tickets`, `implement` or `implement-spec`, read
 `~/Projects/Tracking/detail/CLAUDE.md` first.
 
 ## New worktrees
 
 In a new subagent worktree, run `make dev_install` before you build or test.
 
+## PR stacks
+
+When you plan tickets or build a PR stack, read
+`~/Projects/Tracking/detail/docs/agents/pr-stacks.md` first. It sets the PR
+order for migrations, frontend and backend, model changes and prefactors.
+
 ## Diffs for review
 
 Before you open PRs, push each branch without a PR
-(`git push -u origin <branch>`). CI runs only on PRs and on pushes to `main`,
-so a plain push starts no CI. Give the user the compare link for each branch:
-`https://github.com/usedetail/detail/compare/<parent>...<branch>`.
+(`git push -u origin <branch>`) and use `sidecars` to request a review from the user.
+CI runs only on PRs and on pushes to `main`, so a plain push starts no CI. .
 Open the PRs with `av pr` when the user asks for them.
 
 ## Coding standards

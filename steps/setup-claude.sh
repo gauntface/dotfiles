@@ -10,8 +10,12 @@ function linkClaudeEntry() {
   if [[ -L "${dest}" ]]; then
     rm "${dest}"
   elif [[ -e "${dest}" ]]; then
-    mv "${dest}" "${dest}.bak"
-    echo "\t📦  Moved existing ${dest} to ${dest}.bak"
+    if diff -rq "${src}" "${dest}" >/dev/null 2>&1; then
+      rm -rf "${dest}"
+    else
+      mv "${dest}" "${dest}.bak"
+      logWarning "\t📦  ${dest} was not a link and differs from the dotfiles. Moved it to ${dest}.bak. Compare it with: diff -r '${dest}.bak' '${src}'"
+    fi
   fi
 
   ln -s "${src}" "${dest}"
@@ -27,6 +31,7 @@ function setupClaude() {
   linkClaudeEntry "${DATA_DIR}/claude/CLAUDE.md" "${claude_dir}/CLAUDE.md"
   linkClaudeEntry "${DATA_DIR}/claude/settings.json" "${claude_dir}/settings.json"
   linkClaudeEntry "${DATA_DIR}/claude/skills" "${claude_dir}/skills"
+  linkClaudeEntry "${DATA_DIR}/claude/bin" "${claude_dir}/bin"
 
   if command -v claude >/dev/null 2>&1; then
     claude plugin marketplace add cursor/plugins
