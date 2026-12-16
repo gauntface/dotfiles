@@ -44,6 +44,8 @@ checkDotfilesUpdate() {
         fi
     fi
 
+    bash "${dotfilesDir}/sync-links.sh"
+
     date +%s > "${lastCheckFile}"
 }
 

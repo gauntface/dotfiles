@@ -5,6 +5,7 @@ source "./libs/logging.sh"
 source "./libs/error-handling.sh"
 source "./libs/optional-step.sh"
 source "./libs/directories.sh"
+source "./libs/links.sh"
 
 source "./steps/init-os.sh"
 source "./steps/update.sh"
