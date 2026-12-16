@@ -1,3 +1,4 @@
 dependencies/*.latest.txt
 data/wallpaper/*.latest.txt
 data/claude/skills/synced/
+data/claude/skills/.trash/
